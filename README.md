@@ -30,8 +30,6 @@ We cleaned **119,193 real bookings**, explored what drives cancellations, balanc
 - [Key takeaways](#key-takeaways)
 - [How to run it](#how-to-run-it)
 - [Project structure](#project-structure)
-- [Next steps](#next-steps)
-- [Team](#team)
 
 ---
 
@@ -282,25 +280,3 @@ hotelProject/
 ├── requirements.txt
 └── README.md
 ```
-
----
-
-## Next steps
-
-- **Split before oversampling.** SMOTE currently runs on the full dataset before the train/test split, so the test set contains synthetic rows. Applying SMOTE to the training fold only, for example with an `imblearn` `Pipeline`, would give a stricter estimate of real-world performance.
-- **Feed the engineered features into the GA.** `total_stay`, `total_people`, `adr_per_person` and `is_family` are created after the GA's input matrix is built, so the models don't use them yet.
-- **Try gradient boosting** (XGBoost or LightGBM) and tune the MLP with cross-validated grid search.
-- **Ship it.** Wrap the best model in a small API or Streamlit app that scores a booking the moment it's made.
-
----
-
-## Team
-
-<table>
-  <tr>
-    <td align="center"><a href="https://github.com/Seifmakled"><img src="https://github.com/Seifmakled.png" width="80" style="border-radius:50%" alt=""><br><b>Seif Makled</b></a><br><sub>Project setup, structure, final integration</sub></td>
-    <td align="center"><a href="https://github.com/shadw245"><img src="https://github.com/shadw245.png" width="80" style="border-radius:50%" alt=""><br><b>Shadw Abdelaziz</b></a><br><sub>Data preprocessing and cleaning</sub></td>
-    <td align="center"><a href="https://github.com/ramyslait"><img src="https://github.com/ramyslait.png" width="80" style="border-radius:50%" alt=""><br><b>Ramy</b></a><br><sub>EDA, class balancing, modelling</sub></td>
-    <td align="center"><a href="https://github.com/Antoni-Mikhaiel"><img src="https://github.com/Antoni-Mikhaiel.png" width="80" style="border-radius:50%" alt=""><br><b>Antoni Mikhaiel</b></a><br><sub>Team member</sub></td>
-  </tr>
-</table>
